@@ -1,4 +1,4 @@
 -r dev-requirements.txt
 jupyterlab==4.6.7
-jupyter_server==2.21.2
+jupyter_server==2.21.3
 notebook==7.6.6
