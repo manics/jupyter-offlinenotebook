@@ -179,11 +179,14 @@ class TestOfflineLab(FirefoxTestBase):
         # Allow time for the downloaded file to be saved
         sleep(2)
 
-        size = os.stat(self.expected_download).st_size
-        assert size
-        with open(self.expected_download) as f:
-            nb = json.load(f)
-            ncells = len(nb["cells"])
+        with open(self.expected_download, encoding="utf-8") as f:
+            content = f.read()
+        assert '\n "cells":' in content
+        nb = json.loads(content)
+        # Compare payload sizes independently of indentation.
+        compact = json.dumps(nb, ensure_ascii=False, separators=(",", ":"))
+        size = len(compact.encode("utf-8"))
+        ncells = len(nb["cells"])
         os.remove(self.expected_download)
         return size, ncells
 

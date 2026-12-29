@@ -100,7 +100,7 @@ export function downloadNotebookFromBrowser(
   name: string,
   nb: PartialJSONValue,
 ): void {
-  const blob = new Blob([JSON.stringify(nb)], {
+  const blob = new Blob([JSON.stringify(nb, null, 1)], {
     // https://jupyter.readthedocs.io/en/latest/reference/mimetype.html
     type: 'application/x-ipynb+json',
   });
